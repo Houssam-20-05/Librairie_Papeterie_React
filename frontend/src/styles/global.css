@@ -136,7 +136,7 @@ button {
 }
 
 .logo__image {
-  height: 38px;
+  height: 44px;
   width: auto;
 }
 
@@ -232,8 +232,8 @@ button {
   height: 20px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--terracotta);
-  color: var(--blanc);
+  background: var(--or);
+  color: #3b2a0b;
   font-size: 0.72rem;
   font-weight: 600;
   display: grid;
@@ -270,8 +270,14 @@ button {
   box-shadow: none;
 }
 
+/* Le bouton d'action principal passe en rouge : le rouge du logo, un ton
+   plus fonce pour que le texte creme reste bien lisible. */
 .bouton--principal {
-  background: var(--vert-800);
+  background: var(--terracotta-texte);
+}
+
+.bouton--principal:hover {
+  background: #a1402c;
 }
 
 .bouton--contour {
@@ -470,6 +476,17 @@ button {
   border-bottom: 1px solid rgba(18, 63, 59, 0.1);
 }
 
+/* Un petit filet jaune sous les titres de section : l'accent du logo. */
+.section__entete h2::after,
+.catalogue__entete h1::after {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 9px;
+  background: var(--or);
+}
+
 .rayons {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -605,12 +622,12 @@ button {
   left: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(250, 247, 240, 0.92);
+  background: var(--or);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--vert-800);
+  color: #3b2a0b;
 }
 
 .carte__corps {

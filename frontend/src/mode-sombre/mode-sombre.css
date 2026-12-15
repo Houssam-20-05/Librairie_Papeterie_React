@@ -116,6 +116,17 @@ html[data-theme='sombre'] .bouton:hover {
   background: #2c8a80;
 }
 
+/* Le bouton d'action principal reste rouge en mode sombre : un rouge plus
+   clair, avec un texte fonce dessus pour garder le contraste. */
+html[data-theme='sombre'] .bouton--principal {
+  background: #e5765f;
+  color: #24120d;
+}
+
+html[data-theme='sombre'] .bouton--principal:hover {
+  background: #ef8a73;
+}
+
 html[data-theme='sombre'] .bouton--contour {
   background: transparent;
   border-color: rgba(237, 231, 218, 0.28);
@@ -222,11 +233,6 @@ html[data-theme='sombre'] .carte {
 
 html[data-theme='sombre'] .carte__image {
   background: linear-gradient(160deg, #1b3631, #152b27);
-}
-
-html[data-theme='sombre'] .carte__etiquette {
-  background: rgba(15, 26, 20, 0.85);
-  color: var(--sombre-or);
 }
 
 html[data-theme='sombre'] .carte__titre a,
@@ -560,22 +566,6 @@ html[data-theme='sombre'] .panier-vide {
   color: var(--sombre-texte-doux);
 }
 
-
-/* ---------- Logo : version claire ou version pour fond sombre ----------
-   Les deux images sont dans public/. Le mode sombre affiche la variante
-   aux couleurs eclaircies, sinon le logo se perdrait sur le fond fonce. */
-
-.logo__image--sombre {
-  display: none;
-}
-
-html[data-theme='sombre'] .logo__image--clair {
-  display: none;
-}
-
-html[data-theme='sombre'] .logo__image--sombre {
-  display: block;
-}
 
 /* Le "&" du nom : le dore fonce du mode clair devient invisible sur fond sombre,
    on reprend donc le dore clair de la palette sombre. */

@@ -18,10 +18,9 @@ export default function Entete() {
     <header className="entete">
       <div className="entete__barre">
         <Link to="/" className="logo">
-          {/* Le logo du client. Deux fichiers : la version claire et la version
-              pour fond sombre ; le mode sombre choisit la bonne (src/mode-sombre). */}
-          <img src="/logo.png" alt="" className="logo__image logo__image--clair" />
-          <img src="/logo-sombre.png" alt="" className="logo__image logo__image--sombre" />
+          {/* Le logo du client, detoure en PNG transparent (frontend/public/logo.png).
+              Le meme fichier sert sur fond clair et sur fond sombre. */}
+          <img src="/logo.png" alt="" className="logo__image" />
           <span className="logo__texte">
             Librairie <em>&</em> Papeterie
           </span>
