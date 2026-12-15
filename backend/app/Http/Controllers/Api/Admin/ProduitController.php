@@ -112,7 +112,7 @@ class ProduitController extends Controller
             'seuil_alerte' => ['nullable', 'integer', 'min:0'],
             'categorie_id' => ['required', 'integer', 'exists:categories,id_categorie'],
             'est_actif' => ['nullable', 'boolean'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'max:6144'],
             'type' => ['required', Rule::in(['livre', 'papeterie'])],
             'isbn' => ['nullable', 'string', 'max:20'],
             'auteur' => ['nullable', 'string', 'max:255'],
@@ -144,7 +144,8 @@ class ProduitController extends Controller
             'isbn.unique' => 'Cet ISBN est deja utilise par un autre livre.',
             'auteur.required' => "L'auteur est obligatoire pour un livre.",
             'image.image' => "Le fichier envoye n'est pas une image.",
-            'image.max' => "L'image ne doit pas depasser 2 Mo.",
+            'image.max' => "L'image ne doit pas depasser 6 Mo.",
+            'image.uploaded' => "L'image n'a pas pu etre envoyee : elle depasse la limite de taille de PHP. Voir la section 3.6 du README (upload_max_filesize).",
         ]);
 
         $donnees['seuil_alerte'] = $donnees['seuil_alerte'] ?? 5;

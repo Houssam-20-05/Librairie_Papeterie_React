@@ -106,7 +106,37 @@ Deux cas :
 php artisan storage:link
 ```
 
-### 3.6 Demarrer l'API
+### 3.6 Regler la taille des images envoyees (php.ini)
+
+L'administration accepte les images jusqu'a **6 Mo** (JPG ou PNG). Attention :
+par defaut PHP est souvent plus strict que l'application, et le fichier est
+refuse **avant** d'arriver a Laravel. Deux cas, deux symptomes :
+
+- l'image depasse `upload_max_filesize` : message "L'image n'a pas pu etre
+  envoyee : elle depasse la limite de taille de PHP" ;
+- l'image depasse `post_max_size` : la requete entiere est jetee, l'application
+  ne voit aucun fichier, et le produit s'enregistre **sans image et sans
+  message**. C'est le cas le plus deroutant.
+
+Ouvrir `C:\xampp\php\php.ini`, chercher ces deux lignes et les mettre a :
+
+```
+upload_max_filesize = 8M
+post_max_size = 12M
+```
+
+Puis fermer et relancer `php artisan serve` (ou redemarrer Apache dans XAMPP).
+
+Pour verifier que le reglage est bien pris en compte, dans le dossier `backend` :
+
+```
+php -r "echo ini_get('upload_max_filesize'), ' / ', ini_get('post_max_size'), PHP_EOL;"
+```
+
+Il faut `upload_max_filesize` superieur a la taille de l'image (8M couvre 6 Mo)
+et `post_max_size` plus grand que `upload_max_filesize` (12M).
+
+### 3.7 Demarrer l'API
 
 ```
 php artisan serve
@@ -232,6 +262,9 @@ Filtres de `/api/produits` : `recherche`, `categorie` (le slug), `prix_max`, `en
 | `Access denied for user 'root'` | Mauvais mot de passe MySQL | Verifier `DB_PASSWORD` dans `.env` |
 | `Vite` ne trouve pas l'API / erreur CORS | Backend arrete ou mauvaise adresse | Demarrer `php artisan serve` et verifier `VITE_API_URL` |
 | Les images ne s'affichent pas | Lien `storage` absent | `php artisan storage:link` |
+| "L'image n'a pas pu etre envoyee : elle depasse la limite de taille de PHP" | L'image depasse `upload_max_filesize` | Voir 3.6 : mettre `upload_max_filesize = 8M` dans `php.ini` |
+| Le produit s'enregistre sans image et sans message | L'image depasse `post_max_size`, PHP jette toute la requete | Voir 3.6 : mettre `post_max_size = 12M` dans `php.ini` |
+| `L'image ne doit pas depasser 6 Mo.` | Image plus lourde que la limite de l'application | Compresser l'image, ou augmenter `max:6144` dans `ProduitController` |
 | `Class "App\Models\User" not found` | Ancien cache | `php artisan optimize:clear` |
 
 ---

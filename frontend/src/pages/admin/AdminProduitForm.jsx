@@ -237,7 +237,7 @@ export default function AdminProduitForm() {
         )}
 
         <label className="champ">
-          <span>Image du produit (jpg ou png, 2 Mo maximum)</span>
+          <span>Image du produit (jpg ou png, 6 Mo maximum)</span>
           <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} />
         </label>
 
