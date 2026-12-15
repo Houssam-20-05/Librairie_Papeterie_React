@@ -15,7 +15,7 @@
   border: 1px solid rgba(19, 36, 26, 0.14);
   border-radius: 50%;
   background: transparent;
-  color: #2b5138;
+  color: #1f6b64;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -24,12 +24,12 @@
 }
 
 html[data-theme='sombre'] .bouton-theme {
-  border-color: rgba(238, 232, 219, 0.18);
-  color: #d8b26b;
+  border-color: rgba(237, 231, 218, 0.18);
+  color: #e8b472;
 }
 
 html[data-theme='sombre'] .bouton-theme:hover {
-  background: rgba(238, 232, 219, 0.08);
+  background: rgba(237, 231, 218, 0.08);
 }
 
 /* ---------- Palette du mode sombre ----------
@@ -38,14 +38,16 @@ html[data-theme='sombre'] .bouton-theme:hover {
    pour rester lisibles. Ce n'est pas une inversion du mode clair. */
 
 html[data-theme='sombre'] {
-  --sombre-fond: #0f1a14;
-  --sombre-surface: #17241d;
-  --sombre-surface-2: #1e2e25;
-  --sombre-texte: #eee8db;
-  --sombre-texte-doux: #a6a091;
-  --sombre-bordure: rgba(238, 232, 219, 0.12);
-  --sombre-or: #d8b26b;
-  --sombre-terracotta: #e08a63;
+  /* Meme famille que le logo, transposee sur fond tres fonce :
+     fond vert-bleu profond, accents dore et rouge du logo eclaircis. */
+  --sombre-fond: #0e1d1b;
+  --sombre-surface: #162926;
+  --sombre-surface-2: #1d3531;
+  --sombre-texte: #ede7da;
+  --sombre-texte-doux: #a0ada8;
+  --sombre-bordure: rgba(237, 231, 218, 0.12);
+  --sombre-or: #e8b472;
+  --sombre-terracotta: #e88268;
 
   color-scheme: dark;
 }
@@ -73,7 +75,7 @@ html[data-theme='sombre'] .logo {
 }
 
 html[data-theme='sombre'] .logo__marque {
-  background: #24402e;
+  background: #1a3a36;
   color: var(--sombre-or);
 }
 
@@ -100,28 +102,28 @@ html[data-theme='sombre'] .panier-lien {
 }
 
 html[data-theme='sombre'] .panier-lien:hover {
-  background: #26382d;
+  background: #23423d;
 }
 
 /* ---------- Boutons ---------- */
 
 html[data-theme='sombre'] .bouton {
-  background: #2f5c40;
+  background: #24786f;
   color: #f4f0e6;
 }
 
 html[data-theme='sombre'] .bouton:hover {
-  background: #386d4c;
+  background: #2c8a80;
 }
 
 html[data-theme='sombre'] .bouton--contour {
   background: transparent;
-  border-color: rgba(238, 232, 219, 0.28);
+  border-color: rgba(237, 231, 218, 0.28);
   color: var(--sombre-texte);
 }
 
 html[data-theme='sombre'] .bouton--contour:hover {
-  background: rgba(238, 232, 219, 0.08);
+  background: rgba(237, 231, 218, 0.08);
 }
 
 html[data-theme='sombre'] .bouton--discret {
@@ -130,7 +132,7 @@ html[data-theme='sombre'] .bouton--discret {
 }
 
 html[data-theme='sombre'] .bouton--discret:hover {
-  background: rgba(238, 232, 219, 0.08);
+  background: rgba(237, 231, 218, 0.08);
   color: var(--sombre-texte);
 }
 
@@ -219,7 +221,7 @@ html[data-theme='sombre'] .carte {
 }
 
 html[data-theme='sombre'] .carte__image {
-  background: linear-gradient(160deg, #22342a, #1a2820);
+  background: linear-gradient(160deg, #1b3631, #152b27);
 }
 
 html[data-theme='sombre'] .carte__etiquette {
@@ -245,11 +247,11 @@ html[data-theme='sombre'] .carte__prix {
 }
 
 html[data-theme='sombre'] .visuel-absent {
-  color: rgba(238, 232, 219, 0.28);
+  color: rgba(237, 231, 218, 0.28);
 }
 
 html[data-theme='sombre'] .visuel-absent small {
-  color: rgba(238, 232, 219, 0.3);
+  color: rgba(237, 231, 218, 0.3);
 }
 
 /* ---------- Catalogue et filtres ---------- */
@@ -273,7 +275,7 @@ html[data-theme='sombre'] .puce:hover {
 }
 
 html[data-theme='sombre'] .puce--active {
-  background: #2f5c40;
+  background: #24786f;
   color: #f4f0e6;
 }
 
@@ -334,7 +336,7 @@ html[data-theme='sombre'] .fiche__prix {
 }
 
 html[data-theme='sombre'] .fiche__image {
-  background: linear-gradient(160deg, #22342a, #1a2820);
+  background: linear-gradient(160deg, #1b3631, #152b27);
 }
 
 html[data-theme='sombre'] .fiche__achat {
@@ -342,7 +344,7 @@ html[data-theme='sombre'] .fiche__achat {
 }
 
 html[data-theme='sombre'] .etat--ok {
-  color: #6fc08c;
+  color: #6fc79b;
 }
 
 html[data-theme='sombre'] .etat--ko {
@@ -359,7 +361,7 @@ html[data-theme='sombre'] .quantite button {
 }
 
 html[data-theme='sombre'] .quantite button:hover {
-  background: #26382d;
+  background: #23423d;
 }
 
 /* ---------- Panier et commande ---------- */
@@ -379,7 +381,7 @@ html[data-theme='sombre'] .statistique {
 html[data-theme='sombre'] .ligne-panier__image,
 html[data-theme='sombre'] .cellule-produit__image {
   background: var(--sombre-surface-2);
-  color: rgba(238, 232, 219, 0.35);
+  color: rgba(237, 231, 218, 0.35);
 }
 
 html[data-theme='sombre'] .ligne-panier__prix,
@@ -437,7 +439,7 @@ html[data-theme='sombre'] .etiquette--expediee {
 
 html[data-theme='sombre'] .etiquette--livree {
   background: rgba(110, 190, 140, 0.16);
-  color: #93d3a9;
+  color: #7fcfa0;
 }
 
 html[data-theme='sombre'] .etiquette--annulee {
@@ -457,7 +459,7 @@ html[data-theme='sombre'] .tableau thead th {
 }
 
 html[data-theme='sombre'] .tableau tbody tr:hover {
-  background: rgba(238, 232, 219, 0.04);
+  background: rgba(237, 231, 218, 0.04);
 }
 
 html[data-theme='sombre'] .tableau tfoot th,
@@ -483,7 +485,7 @@ html[data-theme='sombre'] .admin__liens a {
 }
 
 html[data-theme='sombre'] .admin__liens a:hover {
-  background: rgba(238, 232, 219, 0.06);
+  background: rgba(237, 231, 218, 0.06);
   color: var(--sombre-texte);
 }
 
@@ -493,7 +495,7 @@ html[data-theme='sombre'] .admin__liens a.active {
 }
 
 html[data-theme='sombre'] .statistique--or {
-  background: linear-gradient(160deg, #2a3222, #23301f);
+  background: linear-gradient(160deg, #1f3733, #1a302c);
   border-color: rgba(216, 178, 107, 0.35);
 }
 
@@ -511,7 +513,7 @@ html[data-theme='sombre'] .liste-simple li {
 }
 
 html[data-theme='sombre'] .stock {
-  color: #93d3a9;
+  color: #7fcfa0;
 }
 
 html[data-theme='sombre'] .stock--bas {
@@ -529,7 +531,7 @@ html[data-theme='sombre'] .message--erreur {
 html[data-theme='sombre'] .message--succes {
   background: rgba(110, 190, 140, 0.14);
   border-color: rgba(110, 190, 140, 0.3);
-  color: #93d3a9;
+  color: #7fcfa0;
 }
 
 html[data-theme='sombre'] .chargement {
@@ -537,12 +539,12 @@ html[data-theme='sombre'] .chargement {
 }
 
 html[data-theme='sombre'] .chargement__rond {
-  border-color: rgba(238, 232, 219, 0.18);
+  border-color: rgba(237, 231, 218, 0.18);
   border-top-color: var(--sombre-or);
 }
 
 html[data-theme='sombre'] .pied {
-  background: #0a130e;
+  background: #0a1513;
   border-top: 1px solid var(--sombre-bordure);
 }
 
@@ -556,4 +558,27 @@ html[data-theme='sombre'] .panier-vide h1 {
 
 html[data-theme='sombre'] .panier-vide {
   color: var(--sombre-texte-doux);
+}
+
+
+/* ---------- Logo : version claire ou version pour fond sombre ----------
+   Les deux images sont dans public/. Le mode sombre affiche la variante
+   aux couleurs eclaircies, sinon le logo se perdrait sur le fond fonce. */
+
+.logo__image--sombre {
+  display: none;
+}
+
+html[data-theme='sombre'] .logo__image--clair {
+  display: none;
+}
+
+html[data-theme='sombre'] .logo__image--sombre {
+  display: block;
+}
+
+/* Le "&" du nom : le dore fonce du mode clair devient invisible sur fond sombre,
+   on reprend donc le dore clair de la palette sombre. */
+html[data-theme='sombre'] .logo__texte em {
+  color: var(--sombre-or);
 }

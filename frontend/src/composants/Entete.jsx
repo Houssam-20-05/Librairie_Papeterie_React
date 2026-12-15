@@ -18,12 +18,10 @@ export default function Entete() {
     <header className="entete">
       <div className="entete__barre">
         <Link to="/" className="logo">
-          <span className="logo__marque" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z" />
-              <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19" />
-            </svg>
-          </span>
+          {/* Le logo du client. Deux fichiers : la version claire et la version
+              pour fond sombre ; le mode sombre choisit la bonne (src/mode-sombre). */}
+          <img src="/logo.png" alt="" className="logo__image logo__image--clair" />
+          <img src="/logo-sombre.png" alt="" className="logo__image logo__image--sombre" />
           <span className="logo__texte">
             Librairie <em>&</em> Papeterie
           </span>
