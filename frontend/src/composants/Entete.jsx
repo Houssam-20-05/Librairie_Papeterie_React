@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
+import { BoutonModeSombre } from '../mode-sombre'
 
 // Bandeau du haut : logo, menu, panier et compte.
 export default function Entete() {
@@ -55,6 +56,9 @@ export default function Entete() {
               </Link>
             </div>
           )}
+
+          {/* Bouton clair / sombre (voir src/mode-sombre) */}
+          <BoutonModeSombre />
 
           <Link to="/panier" className="panier-lien" aria-label="Voir le panier">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">

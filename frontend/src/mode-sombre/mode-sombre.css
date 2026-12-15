@@ -1,0 +1,559 @@
+/* =====================================================================
+   Mode sombre
+   Tout est ici : le bouton de la navbar et les couleurs du theme sombre.
+   Aucune autre feuille de style n'est modifiee.
+   Les couleurs s'appliquent quand <html> porte l'attribut data-theme="sombre".
+   ===================================================================== */
+
+/* ---------- Le bouton soleil / lune de la barre du haut ---------- */
+
+.bouton-theme {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(19, 36, 26, 0.14);
+  border-radius: 50%;
+  background: transparent;
+  color: #2b5138;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.bouton-theme:hover {
+  background: rgba(31, 61, 43, 0.08);
+}
+
+html[data-theme='sombre'] .bouton-theme {
+  border-color: rgba(238, 232, 219, 0.18);
+  color: #d8b26b;
+}
+
+html[data-theme='sombre'] .bouton-theme:hover {
+  background: rgba(238, 232, 219, 0.08);
+}
+
+/* ---------- Palette du mode sombre ----------
+   Vert foret tres fonce pour le fond, surfaces legerement plus claires,
+   texte creme, et les memes accents or et terracotta, juste un peu plus clairs
+   pour rester lisibles. Ce n'est pas une inversion du mode clair. */
+
+html[data-theme='sombre'] {
+  --sombre-fond: #0f1a14;
+  --sombre-surface: #17241d;
+  --sombre-surface-2: #1e2e25;
+  --sombre-texte: #eee8db;
+  --sombre-texte-doux: #a6a091;
+  --sombre-bordure: rgba(238, 232, 219, 0.12);
+  --sombre-or: #d8b26b;
+  --sombre-terracotta: #e08a63;
+
+  color-scheme: dark;
+}
+
+html[data-theme='sombre'] body {
+  background: var(--sombre-fond);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] h1,
+html[data-theme='sombre'] h2,
+html[data-theme='sombre'] h3 {
+  color: var(--sombre-texte);
+}
+
+/* ---------- En-tete ---------- */
+
+html[data-theme='sombre'] .entete {
+  background: rgba(15, 26, 20, 0.9);
+  border-bottom-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .logo {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .logo__marque {
+  background: #24402e;
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .menu a {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .menu a:hover,
+html[data-theme='sombre'] .menu a.active {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .menu a::after {
+  background: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .compte__nom {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .panier-lien {
+  background: var(--sombre-surface-2);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .panier-lien:hover {
+  background: #26382d;
+}
+
+/* ---------- Boutons ---------- */
+
+html[data-theme='sombre'] .bouton {
+  background: #2f5c40;
+  color: #f4f0e6;
+}
+
+html[data-theme='sombre'] .bouton:hover {
+  background: #386d4c;
+}
+
+html[data-theme='sombre'] .bouton--contour {
+  background: transparent;
+  border-color: rgba(238, 232, 219, 0.28);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .bouton--contour:hover {
+  background: rgba(238, 232, 219, 0.08);
+}
+
+html[data-theme='sombre'] .bouton--discret {
+  background: transparent;
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .bouton--discret:hover {
+  background: rgba(238, 232, 219, 0.08);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .bouton--danger {
+  background: transparent;
+  border-color: rgba(224, 138, 99, 0.45);
+  color: var(--sombre-terracotta);
+}
+
+html[data-theme='sombre'] .bouton--danger:hover {
+  background: rgba(224, 138, 99, 0.12);
+  color: var(--sombre-terracotta);
+}
+
+html[data-theme='sombre'] .lien {
+  color: var(--sombre-or);
+  border-bottom-color: rgba(216, 178, 107, 0.4);
+}
+
+html[data-theme='sombre'] .lien:hover {
+  border-color: var(--sombre-or);
+}
+
+/* ---------- Accueil ---------- */
+
+html[data-theme='sombre'] .hero__titre {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .hero__surtitre {
+  color: var(--sombre-terracotta);
+}
+
+html[data-theme='sombre'] .hero__resume,
+html[data-theme='sombre'] .hero__atouts {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .hero__illustration {
+  background: radial-gradient(120% 120% at 20% 10%, #22402c 0%, #182c20 55%, #0d1a12 100%);
+  border: 1px solid var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .section__entete {
+  border-bottom-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .rayon {
+  background: var(--sombre-surface);
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .rayon:hover {
+  border-color: rgba(216, 178, 107, 0.35);
+}
+
+html[data-theme='sombre'] .rayon__nom {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .rayon__nombre {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .bandeau {
+  background: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .bandeau__case {
+  background: var(--sombre-surface-2);
+}
+
+html[data-theme='sombre'] .bandeau__case h3 {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .bandeau__case p {
+  color: var(--sombre-texte-doux);
+}
+
+/* ---------- Cartes produit ---------- */
+
+html[data-theme='sombre'] .carte {
+  background: var(--sombre-surface);
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .carte__image {
+  background: linear-gradient(160deg, #22342a, #1a2820);
+}
+
+html[data-theme='sombre'] .carte__etiquette {
+  background: rgba(15, 26, 20, 0.85);
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .carte__titre a,
+html[data-theme='sombre'] .carte__titre {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .carte__titre a:hover {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .carte__auteur {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .carte__prix {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .visuel-absent {
+  color: rgba(238, 232, 219, 0.28);
+}
+
+html[data-theme='sombre'] .visuel-absent small {
+  color: rgba(238, 232, 219, 0.3);
+}
+
+/* ---------- Catalogue et filtres ---------- */
+
+html[data-theme='sombre'] .filtres {
+  background: var(--sombre-surface);
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .filtres__titre {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .puce {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .puce:hover {
+  background: var(--sombre-surface-2);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .puce--active {
+  background: #2f5c40;
+  color: #f4f0e6;
+}
+
+html[data-theme='sombre'] .catalogue__compte,
+html[data-theme='sombre'] .tri,
+html[data-theme='sombre'] .vide,
+html[data-theme='sombre'] .pagination__info {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .champ {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .champ input,
+html[data-theme='sombre'] .champ select,
+html[data-theme='sombre'] .champ textarea,
+html[data-theme='sombre'] .tri select,
+html[data-theme='sombre'] .admin__outils input[type='search'],
+html[data-theme='sombre'] .admin__outils select,
+html[data-theme='sombre'] .tableau select {
+  background: var(--sombre-surface-2);
+  border-color: var(--sombre-bordure);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .champ input::placeholder,
+html[data-theme='sombre'] .admin__outils input::placeholder {
+  color: rgba(166, 160, 145, 0.7);
+}
+
+html[data-theme='sombre'] .champ input:focus,
+html[data-theme='sombre'] .champ select:focus,
+html[data-theme='sombre'] .champ textarea:focus {
+  border-color: var(--sombre-or);
+  box-shadow: 0 0 0 3px rgba(216, 178, 107, 0.16);
+}
+
+html[data-theme='sombre'] .champ__erreur {
+  color: var(--sombre-terracotta);
+}
+
+/* ---------- Fiche produit ---------- */
+
+html[data-theme='sombre'] .fil,
+html[data-theme='sombre'] .fiche__auteur,
+html[data-theme='sombre'] .fiche__description p,
+html[data-theme='sombre'] .fiche__details dt {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .fiche__categorie {
+  color: var(--sombre-terracotta);
+}
+
+html[data-theme='sombre'] .fiche__prix {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .fiche__image {
+  background: linear-gradient(160deg, #22342a, #1a2820);
+}
+
+html[data-theme='sombre'] .fiche__achat {
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .etat--ok {
+  color: #6fc08c;
+}
+
+html[data-theme='sombre'] .etat--ko {
+  color: var(--sombre-terracotta);
+}
+
+html[data-theme='sombre'] .quantite {
+  background: var(--sombre-surface-2);
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .quantite button {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .quantite button:hover {
+  background: #26382d;
+}
+
+/* ---------- Panier et commande ---------- */
+
+html[data-theme='sombre'] .ligne-panier,
+html[data-theme='sombre'] .recapitulatif,
+html[data-theme='sombre'] .commande-page__formulaire,
+html[data-theme='sombre'] .bloc,
+html[data-theme='sombre'] .auth__carte,
+html[data-theme='sombre'] .formulaire,
+html[data-theme='sombre'] .commande,
+html[data-theme='sombre'] .statistique {
+  background: var(--sombre-surface);
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .ligne-panier__image,
+html[data-theme='sombre'] .cellule-produit__image {
+  background: var(--sombre-surface-2);
+  color: rgba(238, 232, 219, 0.35);
+}
+
+html[data-theme='sombre'] .ligne-panier__prix,
+html[data-theme='sombre'] .recapitulatif__ligne,
+html[data-theme='sombre'] .recapitulatif__note,
+html[data-theme='sombre'] .commande__date,
+html[data-theme='sombre'] .commande__articles,
+html[data-theme='sombre'] .commande-detail__date,
+html[data-theme='sombre'] .bloc p,
+html[data-theme='sombre'] .auth__intro,
+html[data-theme='sombre'] .auth__pied,
+html[data-theme='sombre'] .paiement legend,
+html[data-theme='sombre'] .fiche__details dd {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .ligne-panier__total,
+html[data-theme='sombre'] .recapitulatif__ligne--total,
+html[data-theme='sombre'] .commande__total {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .recapitulatif__ligne--total {
+  border-top-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .commande__entete {
+  background: var(--sombre-surface-2);
+}
+
+html[data-theme='sombre'] .paiement {
+  border-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .paiement__choix {
+  color: var(--sombre-texte);
+}
+
+/* ---------- Etiquettes de statut ---------- */
+
+html[data-theme='sombre'] .etiquette--en_attente {
+  background: rgba(216, 178, 107, 0.16);
+  color: #e3c98c;
+}
+
+html[data-theme='sombre'] .etiquette--confirmee {
+  background: rgba(120, 170, 220, 0.16);
+  color: #a8c8e8;
+}
+
+html[data-theme='sombre'] .etiquette--expediee {
+  background: rgba(160, 150, 220, 0.18);
+  color: #c2b9ee;
+}
+
+html[data-theme='sombre'] .etiquette--livree {
+  background: rgba(110, 190, 140, 0.16);
+  color: #93d3a9;
+}
+
+html[data-theme='sombre'] .etiquette--annulee {
+  background: rgba(224, 138, 99, 0.16);
+  color: #eba183;
+}
+
+/* ---------- Tableaux et administration ---------- */
+
+html[data-theme='sombre'] .tableau th,
+html[data-theme='sombre'] .tableau td {
+  border-bottom-color: var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .tableau thead th {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .tableau tbody tr:hover {
+  background: rgba(238, 232, 219, 0.04);
+}
+
+html[data-theme='sombre'] .tableau tfoot th,
+html[data-theme='sombre'] .statistique__valeur {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .tableau small {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .admin__menu {
+  background: var(--sombre-surface);
+  border: 1px solid var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .admin__titre {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .admin__liens a {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .admin__liens a:hover {
+  background: rgba(238, 232, 219, 0.06);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .admin__liens a.active {
+  background: rgba(216, 178, 107, 0.14);
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .statistique--or {
+  background: linear-gradient(160deg, #2a3222, #23301f);
+  border-color: rgba(216, 178, 107, 0.35);
+}
+
+html[data-theme='sombre'] .statistique--or .statistique__valeur {
+  color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .statistique__libelle {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .liste-simple li {
+  border-bottom-color: var(--sombre-bordure);
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .stock {
+  color: #93d3a9;
+}
+
+html[data-theme='sombre'] .stock--bas {
+  color: var(--sombre-terracotta);
+}
+
+/* ---------- Messages, chargement, pied de page ---------- */
+
+html[data-theme='sombre'] .message--erreur {
+  background: rgba(224, 138, 99, 0.14);
+  border-color: rgba(224, 138, 99, 0.3);
+  color: #eba183;
+}
+
+html[data-theme='sombre'] .message--succes {
+  background: rgba(110, 190, 140, 0.14);
+  border-color: rgba(110, 190, 140, 0.3);
+  color: #93d3a9;
+}
+
+html[data-theme='sombre'] .chargement {
+  color: var(--sombre-texte-doux);
+}
+
+html[data-theme='sombre'] .chargement__rond {
+  border-color: rgba(238, 232, 219, 0.18);
+  border-top-color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .pied {
+  background: #0a130e;
+  border-top: 1px solid var(--sombre-bordure);
+}
+
+html[data-theme='sombre'] .pied__titre {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .panier-vide h1 {
+  color: var(--sombre-texte);
+}
+
+html[data-theme='sombre'] .panier-vide {
+  color: var(--sombre-texte-doux);
+}
