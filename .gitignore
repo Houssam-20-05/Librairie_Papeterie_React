@@ -1,0 +1,19 @@
+# Dossiers lourds ou locaux
+backend/vendor/
+backend/node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Fichiers d'environnement (chaque PC a le sien)
+backend/.env
+frontend/.env
+
+# Base SQLite de test
+backend/database/*.sqlite
+
+# Images envoyees par les tests
+backend/storage/app/public/produits/*
+
+# Divers systeme
+.DS_Store
+Thumbs.db
