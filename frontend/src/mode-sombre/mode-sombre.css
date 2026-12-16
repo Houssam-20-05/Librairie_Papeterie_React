@@ -426,6 +426,18 @@ html[data-theme='sombre'] .paiement__choix {
   color: var(--sombre-texte);
 }
 
+/* ---------- Achat bloque (compte administrateur) ---------- */
+
+html[data-theme='sombre'] .achat-bloque {
+  background: rgba(237, 231, 218, 0.05);
+  border-color: rgba(237, 231, 218, 0.16);
+  border-left-color: var(--sombre-or);
+}
+
+html[data-theme='sombre'] .achat-bloque__titre {
+  color: var(--sombre-texte);
+}
+
 /* ---------- Etiquettes de statut ---------- */
 
 html[data-theme='sombre'] .etiquette--en_attente {

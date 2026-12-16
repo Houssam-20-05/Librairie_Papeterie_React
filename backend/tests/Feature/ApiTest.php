@@ -90,6 +90,31 @@ class ApiTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_un_administrateur_ne_peut_pas_passer_commande(): void
+    {
+        $admin = Utilisateur::where('email', 'admin@librairie.com')->firstOrFail();
+        $token = $admin->createToken('test')->plainTextToken;
+        $stockAvant = Produit::findOrFail(1)->stock;
+
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/commandes', [
+                'nom_destinataire' => 'Administrateur',
+                'adresse_livraison' => 'Rue 12',
+                'ville' => 'Marrakech',
+                'telephone' => '0611111111',
+                'mode_paiement' => 'especes',
+                'articles' => [['produit_id' => 1, 'quantite' => 1]],
+            ])
+            ->assertForbidden()
+            ->assertJsonPath(
+                'message',
+                'Un compte administrateur ne peut pas passer commande. Pour acheter, connectez-vous avec un compte client.',
+            );
+
+        // Rien ne doit avoir bouge : ni commande, ni stock.
+        $this->assertSame($stockAvant, Produit::findOrFail(1)->stock);
+    }
+
     public function test_les_routes_privees_demandent_un_token(): void
     {
         $this->getJson('/api/mes-commandes')->assertUnauthorized();

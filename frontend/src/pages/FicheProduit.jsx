@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { requete } from '../api.js'
+import AchatBloque from '../composants/AchatBloque.jsx'
 import Chargement from '../composants/Chargement.jsx'
 import Message from '../composants/Message.jsx'
 import VisuelProduit from '../composants/VisuelProduit.jsx'
+import { useAuth } from '../contexts/AuthContext.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
 import { prix } from '../utils/format.js'
 
@@ -12,6 +14,7 @@ export default function FicheProduit() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { ajouter } = usePanier()
+  const { estAdmin } = useAuth()
 
   const [produit, setProduit] = useState(null)
   const [quantite, setQuantite] = useState(1)
@@ -83,7 +86,11 @@ export default function FicheProduit() {
             {disponible ? `En stock (${produit.stock} disponibles)` : 'Produit epuise'}
           </p>
 
-          {disponible && (
+          {/* Un administrateur ne commande pas : on explique au lieu d'afficher
+              les boutons d'achat. */}
+          {estAdmin && <AchatBloque />}
+
+          {!estAdmin && disponible && (
             <div className="fiche__achat">
               <div className="quantite">
                 <button

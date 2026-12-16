@@ -982,6 +982,39 @@ button {
   margin: 0;
 }
 
+/* ---------- Achat bloque (compte administrateur) ---------- */
+
+/* Ce bloc remplace les boutons d'achat quand un administrateur est connecte. */
+.achat-bloque {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: var(--sable);
+  border: 1px solid rgba(18, 63, 59, 0.14);
+  border-left: 3px solid var(--or);
+  border-radius: var(--rayon-petit);
+}
+
+.achat-bloque__titre {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  color: var(--vert-900);
+}
+
+.achat-bloque__texte {
+  margin-top: 6px;
+  max-width: 54ch;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.achat-bloque__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 /* ---------- Panier ---------- */
 
 .panier h1,

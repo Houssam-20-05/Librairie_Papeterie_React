@@ -57,6 +57,8 @@ export default function Entete() {
           {/* Bouton clair / sombre (voir src/mode-sombre) */}
           <BoutonModeSombre />
 
+          {/* Le panier n'est pas propose a un compte administrateur. */}
+          {!estAdmin && (
           <Link to="/panier" className="panier-lien" aria-label="Voir le panier">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M6 7h12l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H9a1.8 1.8 0 0 1-1.8-1.6z" />
@@ -64,6 +66,7 @@ export default function Entete() {
             </svg>
             {nombreArticles > 0 && <span className="panier-lien__badge">{nombreArticles}</span>}
           </Link>
+          )}
         </div>
       </div>
     </header>

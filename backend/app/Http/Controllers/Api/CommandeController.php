@@ -43,6 +43,14 @@ class CommandeController extends Controller
 
     public function store(Request $request)
     {
+        // Un compte administrateur ne commande pas. La regle est ici, cote
+        // serveur : elle tient donc meme si on appelle l'API directement.
+        if ($request->user()->estAdmin()) {
+            return response()->json([
+                'message' => "Un compte administrateur ne peut pas passer commande. Pour acheter, connectez-vous avec un compte client.",
+            ], 403);
+        }
+
         $donnees = $request->validate([
             'nom_destinataire' => ['required', 'string', 'max:255'],
             'adresse_livraison' => ['required', 'string', 'max:255'],

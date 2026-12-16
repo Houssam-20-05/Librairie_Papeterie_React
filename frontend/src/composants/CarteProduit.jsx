@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
 import VisuelProduit from './VisuelProduit.jsx'
 import { prix } from '../utils/format.js'
@@ -6,6 +7,7 @@ import { prix } from '../utils/format.js'
 // Une carte de produit dans le catalogue.
 export default function CarteProduit({ produit }) {
   const { ajouter } = usePanier()
+  const { estAdmin } = useAuth()
   const disponible = produit.stock > 0
 
   return (
@@ -24,14 +26,18 @@ export default function CarteProduit({ produit }) {
 
         <div className="carte__bas">
           <span className="carte__prix">{prix(produit.prix)}</span>
-          <button
-            type="button"
-            className="bouton bouton--petit"
-            onClick={() => ajouter(produit)}
-            disabled={!disponible}
-          >
-            {disponible ? 'Ajouter' : 'Epuise'}
-          </button>
+
+          {/* Un administrateur ne peut pas acheter : pas de bouton pour lui. */}
+          {!estAdmin && (
+            <button
+              type="button"
+              className="bouton bouton--petit"
+              onClick={() => ajouter(produit)}
+              disabled={!disponible}
+            >
+              {disponible ? 'Ajouter' : 'Epuise'}
+            </button>
+          )}
         </div>
       </div>
     </article>

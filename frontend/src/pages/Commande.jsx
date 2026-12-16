@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { requete } from '../api.js'
+import AchatBloque from '../composants/AchatBloque.jsx'
 import Message from '../composants/Message.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
@@ -9,7 +10,7 @@ import { prix } from '../utils/format.js'
 // Validation de la commande : coordonnees de livraison + mode de paiement.
 export default function Commande() {
   const { articles, total, vider } = usePanier()
-  const { token, utilisateur } = useAuth()
+  const { token, utilisateur, estAdmin } = useAuth()
   const navigate = useNavigate()
 
   const [formulaire, setFormulaire] = useState({
@@ -51,6 +52,15 @@ export default function Commande() {
     } finally {
       setEnvoi(false)
     }
+  }
+
+  // Un compte administrateur ne peut pas valider de commande.
+  if (estAdmin) {
+    return (
+      <div className="commande-page">
+        <AchatBloque />
+      </div>
+    )
   }
 
   if (articles.length === 0) {

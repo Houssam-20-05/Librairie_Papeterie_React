@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import AchatBloque from '../composants/AchatBloque.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { prix } from '../utils/format.js'
@@ -7,8 +8,18 @@ import { prix } from '../utils/format.js'
 // tant que la commande n'est pas validee.
 export default function Panier() {
   const { articles, total, changerQuantite, retirer, vider } = usePanier()
-  const { estConnecte } = useAuth()
+  const { estConnecte, estAdmin } = useAuth()
   const navigate = useNavigate()
+
+  // Un compte administrateur n'a pas de panier : on explique pourquoi.
+  if (estAdmin) {
+    return (
+      <div className="panier">
+        <h1>Mon panier</h1>
+        <AchatBloque />
+      </div>
+    )
+  }
 
   if (articles.length === 0) {
     return (
