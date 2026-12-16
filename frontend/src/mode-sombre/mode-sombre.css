@@ -426,15 +426,15 @@ html[data-theme='sombre'] .paiement__choix {
   color: var(--sombre-texte);
 }
 
-/* ---------- Achat bloque (compte administrateur) ---------- */
+/* ---------- Bloc compte administrateur ---------- */
 
-html[data-theme='sombre'] .achat-bloque {
+html[data-theme='sombre'] .bloc-admin {
   background: rgba(237, 231, 218, 0.05);
   border-color: rgba(237, 231, 218, 0.16);
   border-left-color: var(--sombre-or);
 }
 
-html[data-theme='sombre'] .achat-bloque__titre {
+html[data-theme='sombre'] .bloc-admin__titre {
   color: var(--sombre-texte);
 }
 

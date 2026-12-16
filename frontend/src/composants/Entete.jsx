@@ -31,7 +31,8 @@ export default function Entete() {
             Accueil
           </NavLink>
           <NavLink to="/catalogue">Catalogue</NavLink>
-          {estConnecte && <NavLink to="/mes-commandes">Mes commandes</NavLink>}
+          {/* Un administrateur n'a pas de commandes : ce lien ne le concerne pas. */}
+          {estConnecte && !estAdmin && <NavLink to="/mes-commandes">Mes commandes</NavLink>}
           {estAdmin && <NavLink to="/admin">Administration</NavLink>}
         </nav>
 

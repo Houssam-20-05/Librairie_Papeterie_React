@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { requete } from '../api.js'
-import AchatBloque from '../composants/AchatBloque.jsx'
+import BlocCompteAdmin from '../composants/BlocCompteAdmin.jsx'
 import Message from '../composants/Message.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
@@ -58,7 +58,7 @@ export default function Commande() {
   if (estAdmin) {
     return (
       <div className="commande-page">
-        <AchatBloque />
+        <BlocCompteAdmin />
       </div>
     )
   }

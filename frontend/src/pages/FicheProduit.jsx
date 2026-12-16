@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { requete } from '../api.js'
-import AchatBloque from '../composants/AchatBloque.jsx'
+import BlocCompteAdmin from '../composants/BlocCompteAdmin.jsx'
 import Chargement from '../composants/Chargement.jsx'
 import Message from '../composants/Message.jsx'
 import VisuelProduit from '../composants/VisuelProduit.jsx'
@@ -88,7 +88,7 @@ export default function FicheProduit() {
 
           {/* Un administrateur ne commande pas : on explique au lieu d'afficher
               les boutons d'achat. */}
-          {estAdmin && <AchatBloque />}
+          {estAdmin && <BlocCompteAdmin />}
 
           {!estAdmin && disponible && (
             <div className="fiche__achat">

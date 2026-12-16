@@ -982,10 +982,11 @@ button {
   margin: 0;
 }
 
-/* ---------- Achat bloque (compte administrateur) ---------- */
+/* ---------- Bloc compte administrateur ---------- */
 
-/* Ce bloc remplace les boutons d'achat quand un administrateur est connecte. */
-.achat-bloque {
+/* Ce bloc remplace les boutons d'achat (ou la liste des commandes) quand un
+   administrateur est connecte. */
+.bloc-admin {
   margin-top: 22px;
   padding: 18px 20px;
   background: var(--sable);
@@ -994,20 +995,20 @@ button {
   border-radius: var(--rayon-petit);
 }
 
-.achat-bloque__titre {
+.bloc-admin__titre {
   font-family: var(--serif);
   font-size: 1.06rem;
   color: var(--vert-900);
 }
 
-.achat-bloque__texte {
+.bloc-admin__texte {
   margin-top: 6px;
   max-width: 54ch;
   font-size: 0.9rem;
   color: var(--gris);
 }
 
-.achat-bloque__actions {
+.bloc-admin__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

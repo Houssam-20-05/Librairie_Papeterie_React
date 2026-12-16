@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { requete } from '../api.js'
+import BlocCompteAdmin from '../composants/BlocCompteAdmin.jsx'
 import Chargement from '../composants/Chargement.jsx'
 import Message from '../composants/Message.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
@@ -8,13 +9,18 @@ import { date, prix } from '../utils/format.js'
 
 // Espace client : la liste de ses commandes.
 export default function MesCommandes() {
-  const { token } = useAuth()
+  const { token, estAdmin } = useAuth()
   const emplacement = useLocation()
   const [commandes, setCommandes] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
 
   useEffect(() => {
+    // Un administrateur n'a pas de commandes : inutile d'appeler l'API.
+    if (estAdmin) {
+      return
+    }
+
     async function charger() {
       try {
         const reponse = await requete('/mes-commandes', { token })
@@ -27,7 +33,21 @@ export default function MesCommandes() {
     }
 
     charger()
-  }, [token])
+  }, [token, estAdmin])
+
+  // Adresse tapee a la main par un administrateur : on explique au lieu
+  // d'afficher une liste vide.
+  if (estAdmin) {
+    return (
+      <div className="mes-commandes">
+        <h1>Mes commandes</h1>
+        <BlocCompteAdmin
+          titre="Un compte administrateur n'a pas de commandes"
+          texte="Les commandes sont celles des clients : vous les retrouvez dans l'administration, ou vous pouvez les suivre avec un compte client."
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="mes-commandes">

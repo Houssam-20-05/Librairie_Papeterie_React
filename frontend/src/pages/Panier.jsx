@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import AchatBloque from '../composants/AchatBloque.jsx'
+import BlocCompteAdmin from '../composants/BlocCompteAdmin.jsx'
 import { usePanier } from '../contexts/PanierContext.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { prix } from '../utils/format.js'
@@ -16,7 +16,7 @@ export default function Panier() {
     return (
       <div className="panier">
         <h1>Mon panier</h1>
-        <AchatBloque />
+        <BlocCompteAdmin />
       </div>
     )
   }
